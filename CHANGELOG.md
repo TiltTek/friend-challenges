@@ -1,8 +1,22 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `tilttek/friend-challenges` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.2.0-alpha - 2026-12-11
+
+### Changed
+
+- `PointsPrizeEscrow` holds the points in the ledger, with `Points::hold()`, instead of spending them: they
+  leave the creator's available balance and stay in the total; a confirmation pays each payout out of the hold and
+  releases the rest, a cancellation releases it. A hold written before, as a spending, is settled as it was.
+- Requires `tilttek/points` 0.3.0-alpha, released beside this version, for its holds; earlier versions are no longer
+  accepted.
+- The alias of the `main` branch is `0.2.x-dev`, the minor version these changes open, so that the packages that require
+  0.2 install beside the main branch.
 
 ## 0.1.1-alpha - 2026-11-20
 
